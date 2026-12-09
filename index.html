@@ -5,283 +5,55 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arnaldo | Personal Website</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
     <style>
-        /* ================= CSS DIMULAI ================= */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background: #0f0f1a;
-            color: #fff;
-            overflow-x: hidden;
-        }
-
-        /* Navbar */
-        .navbar {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 60px;
-            background: rgba(15, 15, 26, 0.85);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-        }
-
-        .logo {
-            font-size: 1.8em;
-            font-weight: 700;
-            color: #fff;
-        }
-
-        .logo span {
-            color: #ff4b8b;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 35px;
-        }
-
-        .nav-links a {
-            color: #ddd;
-            text-decoration: none;
-            font-weight: 400;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: #ff4b8b;
-        }
-
-        /* Hero */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 100px 80px 60px;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-            position: relative;
-        }
-
-        .hero-content {
-            max-width: 600px;
-        }
-
-        .hero h1 {
-            font-size: 3em;
-            margin-bottom: 20px;
-            line-height: 1.2;
-        }
-
-        .highlight {
-            background: linear-gradient(90deg, #ff4b8b, #ffa751);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero p {
-            font-size: 1.1em;
-            color: #ccc;
-            margin-bottom: 30px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 14px 36px;
-            background: linear-gradient(90deg, #ff4b8b, #ffa751);
-            color: #fff;
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: 600;
-            border: none;
-            cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(255, 75, 139, 0.4);
-        }
-
-        /* Hero Image */
-        .hero-image {
-            position: relative;
-            width: 350px;
-            height: 350px;
-        }
-
-        .circle {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #ff4b8b, #ffa751);
-            animation: float 4s ease-in-out infinite;
-            box-shadow: 0 0 60px rgba(255, 75, 139, 0.5);
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-25px); }
-        }
-
-        /* Section Umum */
-        section {
-            padding: 100px 80px;
-            text-align: center;
-        }
-
-        section h2 {
-            font-size: 2.4em;
-            margin-bottom: 20px;
-        }
-
-        section p {
-            color: #ccc;
-            max-width: 700px;
-            margin: 0 auto 30px;
-        }
-
-        /* About */
-        .about {
-            background: #12121f;
-        }
-
-        .skills {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-top: 30px;
-        }
-
-        .skill-card {
-            padding: 15px 35px;
-            background: linear-gradient(135deg, #1f1f35, #2a2a45);
-            border-radius: 12px;
-            font-weight: 500;
-            border: 1px solid #333;
-            transition: transform 0.3s, border-color 0.3s;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-5px);
-            border-color: #ff4b8b;
-        }
-
-        /* Services */
-        .services {
-            background: #0f0f1a;
-        }
-
-        .service-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 25px;
-            max-width: 1100px;
-            margin: 40px auto 0;
-        }
-
-        .service-card {
-            background: linear-gradient(145deg, #1a1a2e, #141424);
-            padding: 35px 25px;
-            border-radius: 18px;
-            border: 1px solid #2a2a45;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .service-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(255, 75, 139, 0.2);
-        }
-
-        .service-card h3 {
-            margin-bottom: 12px;
-            font-size: 1.2em;
-        }
-
-        .service-card p {
-            color: #aaa;
-            font-size: 0.95em;
-        }
-
-        /* Contact */
-        .contact {
-            background: #12121f;
-        }
-
-        form {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            max-width: 500px;
-            margin: 30px auto 0;
-        }
-
-        form input, form textarea {
-            padding: 14px 18px;
-            border-radius: 10px;
-            border: 1px solid #2a2a45;
-            background: #1a1a2e;
-            color: #fff;
-            font-size: 1em;
-            outline: none;
-            transition: border-color 0.3s;
-        }
-
-        form input:focus, form textarea:focus {
-            border-color: #ff4b8b;
-        }
-
-        form button {
-            align-self: center;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 30px;
-            background: #0a0a12;
-            color: #888;
-            font-size: 0.9em;
-            border-top: 1px solid #1f1f35;
-        }
-
-        /* Responsif */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        body { background: #0f0f1a; color: #fff; overflow-x: hidden; }
+        .navbar { position: fixed; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 20px 60px; background: rgba(15, 15, 26, 0.95); backdrop-filter: blur(10px); z-index: 1000; }
+        .logo { font-size: 1.8em; font-weight: 700; color: #fff; }
+        .logo span { color: #ff4b8b; }
+        .nav-links { display: flex; list-style: none; gap: 35px; }
+        .nav-links a { color: #ddd; text-decoration: none; font-weight: 400; transition: color 0.3s; }
+        .nav-links a:hover { color: #ff4b8b; }
+        .hero { min-height: 100vh; display: flex; justify-content: space-between; align-items: center; padding: 100px 80px 60px; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); position: relative; }
+        .hero-content { max-width: 600px; }
+        .hero h1 { font-size: 3em; margin-bottom: 20px; line-height: 1.2; }
+        .highlight { background: linear-gradient(90deg, #ff4b8b, #ffa751); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero p { font-size: 1.1em; color: #ccc; margin-bottom: 30px; }
+        .btn { display: inline-block; padding: 14px 36px; background: linear-gradient(90deg, #ff4b8b, #ffa751); color: #fff; text-decoration: none; border-radius: 30px; font-weight: 600; border: none; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(255, 75, 139, 0.4); }
+        .hero-image { position: relative; width: 350px; height: 350px; }
+        .circle { width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(135deg, #ff4b8b, #ffa751); animation: float 4s ease-in-out infinite; box-shadow: 0 0 60px rgba(255, 75, 139, 0.5); }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-25px); } }
+        section { padding: 100px 80px; text-align: center; }
+        section h2 { font-size: 2.4em; margin-bottom: 20px; }
+        section p { color: #ccc; max-width: 700px; margin: 0 auto 30px; }
+        .about { background: #12121f; }
+        .skills { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 30px; }
+        .skill-card { padding: 15px 35px; background: linear-gradient(135deg, #1f1f35, #2a2a45); border-radius: 12px; font-weight: 500; border: 1px solid #333; transition: transform 0.3s, border-color 0.3s; }
+        .skill-card:hover { transform: translateY(-5px); border-color: #ff4b8b; }
+        .services { background: #0f0f1a; }
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; max-width: 1100px; margin: 40px auto 0; }
+        .service-card { background: linear-gradient(145deg, #1a1a2e, #141424); padding: 35px 25px; border-radius: 18px; border: 1px solid #2a2a45; transition: transform 0.3s, box-shadow 0.3s; }
+        .service-card:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(255, 75, 139, 0.2); }
+        .service-card h3 { margin-bottom: 12px; font-size: 1.2em; }
+        .service-card p { color: #aaa; font-size: 0.95em; }
+        .contact { background: #12121f; }
+        form { display: flex; flex-direction: column; gap: 15px; max-width: 500px; margin: 30px auto 0; }
+        form input, form textarea { padding: 14px 18px; border-radius: 10px; border: 1px solid #2a2a45; background: #1a1a2e; color: #fff; font-size: 1em; outline: none; transition: border-color 0.3s; }
+        form input:focus, form textarea:focus { border-color: #ff4b8b; }
+        form button { align-self: center; }
+        footer { text-align: center; padding: 30px; background: #0a0a12; color: #888; font-size: 0.9em; border-top: 1px solid #1f1f35; }
         @media (max-width: 900px) {
-            .navbar {
-                padding: 15px 25px;
-                flex-direction: column;
-                gap: 10px;
-            }
+            .navbar { padding: 15px 25px; flex-direction: column; gap: 10px; }
             .nav-links { gap: 20px; }
-            .hero {
-                flex-direction: column;
-                text-align: center;
-                padding: 130px 25px 60px;
-                gap: 40px;
-            }
+            .hero { flex-direction: column; text-align: center; padding: 130px 25px 60px; gap: 40px; }
             .hero h1 { font-size: 2.2em; }
             .hero-image { width: 250px; height: 250px; }
             section { padding: 70px 25px; }
         }
-        /* ================= CSS SELESAI ================= */
     </style>
 </head>
 <body>
-
-    <!-- Navbar -->
     <nav class="navbar">
         <div class="logo">Arnaldo<span>.</span></div>
         <ul class="nav-links">
@@ -291,8 +63,6 @@
             <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
-
-    <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-content">
             <h1>Halo, Saya <span class="highlight">Arnaldo</span> 👋</h1>
@@ -303,8 +73,6 @@
             <div class="circle"></div>
         </div>
     </section>
-
-    <!-- About Section -->
     <section id="about" class="about">
         <h2>Tentang <span class="highlight">Saya</span></h2>
         <p>Saya adalah seorang pengembang web yang suka mengeksplorasi teknologi baru. Saya fokus membuat website yang cepat, responsif, dan mudah digunakan.</p>
@@ -315,8 +83,6 @@
             <div class="skill-card">UI/UX Design</div>
         </div>
     </section>
-
-    <!-- Services Section -->
     <section id="services" class="services">
         <h2>Layanan <span class="highlight">Saya</span></h2>
         <div class="service-grid">
@@ -334,8 +100,6 @@
             </div>
         </div>
     </section>
-
-    <!-- Contact Section -->
     <section id="contact" class="contact">
         <h2>Hubungi <span class="highlight">Saya</span></h2>
         <p>Mari bekerja sama! Kirim pesan melalui form di bawah ini.</p>
@@ -346,14 +110,10 @@
             <button type="submit" class="btn">Kirim Pesan</button>
         </form>
     </section>
-
-    <!-- Footer -->
     <footer>
         <p>&copy; 2026 Arnaldo. Dibuat dengan ❤️ menggunakan HTML, CSS & JavaScript.</p>
     </footer>
-
     <script>
-        // ================= JS DIMULAI =================
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -362,14 +122,12 @@
                 }
             });
         }, { threshold: 0.15 });
-
         document.querySelectorAll('.about, .services, .contact, .service-card, .skill-card').forEach(el => {
             el.style.opacity = '0';
             el.style.transform = 'translateY(40px)';
             el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
             observer.observe(el);
         });
-
         const form = document.getElementById('contactForm');
         form.addEventListener('submit', function (e) {
             e.preventDefault();
@@ -377,18 +135,14 @@
             alert(`Terima kasih, ${nama}! Pesan Anda sudah terkirim. 🎉`);
             form.reset();
         });
-
         window.addEventListener('scroll', () => {
             const navbar = document.querySelector('.navbar');
             if (window.scrollY > 50) {
-                navbar.style.background = 'rgba(10, 10, 18, 0.95)';
                 navbar.style.boxShadow = '0 2px 15px rgba(0,0,0,0.4)';
             } else {
-                navbar.style.background = 'rgba(15, 15, 26, 0.85)';
                 navbar.style.boxShadow = 'none';
             }
         });
-        // ================= JS SELESAI =================
     </script>
 </body>
 </html>
